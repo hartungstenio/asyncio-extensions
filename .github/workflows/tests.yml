@@ -26,8 +26,8 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Setup Hatch
-        run: pipx  install hatch
+      - name: Install Hatch
+        uses: pypa/hatch@install
 
       - name: Run static analysis
         run: hatch check code
@@ -55,8 +55,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
           allow-prereleases: true
 
-      - name: Setup Hatch
-        run: pipx  install hatch
+      - name: Install Hatch
+        uses: pypa/hatch@install
 
       - name: Run tests
         run: |
